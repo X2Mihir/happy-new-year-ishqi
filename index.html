@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#030306" />
+  <title>Happy New Year, Ishqi ✨ — Five Worlds Coded For You</title>
+  <meta name="description" content="Five little interactive worlds and a heartfelt letter, coded from across the miles for Ishqi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=JetBrains+Mono:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="assets/portrait-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Global floating toast -->
+  <div id="wish-toast" class="wish-toast" aria-live="polite">Happy New Year, Ishqi ♥</div>
+
+  <!-- Global petal / sparkle overlay canvas for wax seal & celebration bursts -->
+  <canvas id="overlay-confetti" class="overlay-confetti" aria-hidden="true"></canvas>
+
+  <!-- Sticky glassmorphic chapter pill navigation -->
+  <header class="top-nav" id="top-nav">
+    <nav class="nav-pill-wrap" aria-label="Story chapters">
+      <a href="#hero" class="nav-pill active" data-section="hero">New Year ✨</a>
+      <a href="#garden" class="nav-pill" data-section="garden">I. Her Garden</a>
+      <a href="#languages" class="nav-pill" data-section="languages">II. 60 Languages</a>
+      <a href="#heart" class="nav-pill" data-section="heart">III. My Heartbeat</a>
+      <a href="#bouquet" class="nav-pill" data-section="bouquet">IV. Eternal Bouquet</a>
+      <a href="#digits" class="nav-pill" data-section="digits">V. 0s &amp; 1s Smile</a>
+      <a href="#letter" class="nav-pill" data-section="letter">Letter 💌</a>
+    </nav>
+    <button type="button" id="audio-toggle" class="audio-btn" aria-pressed="false" title="Toggle soft ambient music box chimes">
+      <span class="audio-icon">♪</span>
+      <span class="audio-label">Ambient Chimes</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===================== HERO: HAPPY NEW YEAR, ISHQI ===================== -->
+    <section id="hero" class="hero-section">
+      <canvas id="hero-canvas" class="hero-canvas" aria-label="Starlit night sky with golden fireworks and sky lanterns"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="eyebrow-pill">
+          <span class="pulse-dot"></span>
+          From across the miles &bull; Tonight &amp; every year after
+        </div>
+
+        <div class="neon-sign-wrap">
+          <div class="year-crest" aria-label="2027">
+            <span class="crest-line"></span>
+            <span class="crest-sparkle">✦</span>
+            <span class="crest-year">2027</span>
+            <span class="crest-sparkle">✦</span>
+            <span class="crest-line"></span>
+          </div>
+
+          <h1 class="hny-sign">
+            <span class="sign-top">Happy New Year,</span>
+            <span class="sign-name">Ishqi</span>
+          </h1>
+          <div class="sign-halo" aria-hidden="true"></div>
+          <div class="sign-sparks" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <p class="hero-lead">
+          I couldn&rsquo;t hand you flowers in person tonight, so I coded you five little worlds that never wilt, never fade, and all lead back to your smile.
+        </p>
+
+        <div id="countdown-pill" class="countdown-pill" aria-live="polite">
+          <span class="countdown-label" id="countdown-label">Counting down the final moments to 2027 with you&hellip;</span>
+          <span class="countdown-timer" id="countdown-timer">00:00:00</span>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" id="launch-fireworks-btn" class="btn-primary-glow">
+            Launch Fireworks for Ishqi 🎆
+          </button>
+          <a href="#garden" class="btn-secondary-glass">
+            Begin Your Journey ↓
+          </a>
+        </div>
+
+        <div class="tap-hint">Tap anywhere in the night sky for heart fireworks ✨</div>
+      </div>
+
+      <a href="#garden" class="scroll-cue" aria-label="Scroll to Chapter I">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span class="scroll-text">Scroll softly</span>
+      </a>
+    </section>
+
+    <!-- ===================== CHAPTER I: HER GARDEN ===================== -->
+    <section id="garden" class="chapter-section chapter-garden">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <div class="chapter-tag">Chapter I &bull; Three.js Meadow</div>
+          <h2 class="chapter-title">A Garden That Never Wilts</h2>
+          <p class="chapter-story">
+            <em>POV:</em> She loves flowers&hellip; so I coded her a garden that never wilts.
+          </p>
+        </div>
+
+        <div class="stage-frame">
+          <div class="canvas-stage garden-stage">
+            <canvas id="garden-canvas" class="fill-canvas" aria-label="Interactive 3D flower meadow transitioning from sunset to moonrise and starry night"></canvas>
+
+            <div class="garden-hud-top">
+              <div class="time-badge" id="garden-time-badge">
+                <span class="time-dot"></span>
+                <span id="garden-clock">19:21</span>
+                <span class="time-phase" id="garden-phase">Sunset</span>
+              </div>
+              <div class="hud-hint">Drag to look around</div>
+            </div>
+
+            <div id="garden-dedication" class="garden-dedication" aria-hidden="true">
+              for you, Ishqi
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="pill-group" role="group" aria-label="Time of day">
+              <button type="button" class="ctrl-pill active" data-garden-time="0">19:21 Sunset</button>
+              <button type="button" class="ctrl-pill" data-garden-time="0.52">20:07 Moonrise</button>
+              <button type="button" class="ctrl-pill" data-garden-time="1">20:45 Starry Night</button>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" id="garden-slider" min="0" max="100" value="0" aria-label="Scrub time from sunset to starry night" />
+            </div>
+            <button type="button" id="garden-fireflies-btn" class="ctrl-action-btn">Send Fireflies ♥</button>
+          </div>
+
+          <div class="code-drawer">
+            <div class="code-bar">
+              <span class="mac-dots"><i></i><i></i><i></i></span>
+              <span class="code-title">her-garden &mdash; three.js</span>
+              <span class="code-meta">18,000 blades &bull; 450 blooms</span>
+            </div>
+            <pre class="code-snippet" id="garden-code"><code><span class="kw">const</span> sky = <span class="fn">mix</span>(sunsetGold, moonlitIndigo, <span class="num">t</span>);
+<span class="kw">const</span> bloom = <span class="fn">nightTwin</span>(petalColor, { <span class="prop">wilt</span>: <span class="kw">false</span>, <span class="prop">for</span>: <span class="str">"Ishqi"</span> });
+<span class="kw">if</span> (time &gt;= <span class="str">"20:45"</span>) <span class="fn">releaseFireflies</span>({ <span class="prop">shape</span>: <span class="str">"heart"</span> });</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHAPTER II: 60 LANGUAGES ===================== -->
+    <section id="languages" class="chapter-section chapter-languages">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <div class="chapter-tag">Chapter II &bull; Typographic Portrait</div>
+          <h2 class="chapter-title">14,442 Ways to Say I Love You</h2>
+          <p class="chapter-story">
+            Before the year ends&hellip; 14,442 instances of &ldquo;I love you&rdquo; across 60 languages &mdash; and every single one of them spells you.
+          </p>
+        </div>
+
+        <div class="stage-frame">
+          <div class="canvas-stage portrait-stage" id="languages-stage">
+            <canvas id="languages-canvas" class="fill-canvas" aria-label="Ishqi's portrait formed from 14,442 glowing instances of I love you in 60 languages"></canvas>
+
+            <div class="lang-tooltip" id="lang-tooltip" aria-live="polite">
+              <div class="lang-name" id="lang-name">Hindi</div>
+              <div class="lang-native" id="lang-native">मैं तुमसे प्यार करता हूँ</div>
+              <div class="lang-roman" id="lang-roman">Main tumse pyaar karta hoon</div>
+            </div>
+
+            <div class="hud-corner-hint">Move cursor or slide finger over her portrait</div>
+          </div>
+
+          <div class="controls-bar controls-bar-split">
+            <div class="meta-chips">
+              <span class="meta-chip"><strong>for-ishqi.ts</strong></span>
+              <span class="meta-chip">60 Languages</span>
+              <span class="meta-chip">14,442 &ldquo;I love you&rdquo;s</span>
+            </div>
+            <button type="button" id="lang-spotlight-btn" class="ctrl-action-btn active" aria-pressed="true">
+              Auto Spotlight: On
+            </button>
+          </div>
+
+          <div class="code-drawer">
+            <div class="code-bar">
+              <span class="mac-dots"><i></i><i></i><i></i></span>
+              <span class="code-title">for-ishqi.ts</span>
+              <span class="code-meta">60 scripts &bull; warm gold &amp; rose map</span>
+            </div>
+            <pre class="code-snippet"><code><span class="kw">export const</span> portrait = <span class="fn">paintWithWords</span>(ishqiPhoto, {
+  <span class="prop">languages</span>: <span class="num">60</span>, <span class="prop">instances</span>: <span class="num">14_442</span>, <span class="prop">palette</span>: [<span class="str">"#ffd479"</span>, <span class="str">"#f48fb1"</span>, <span class="str">"#c084fc"</span>]
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHAPTER III: FLORAL HEART ===================== -->
+    <section id="heart" class="chapter-section chapter-heart">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <div class="chapter-tag">Chapter III &bull; 3D Floral Anatomy</div>
+          <h2 class="chapter-title">Why My Heart Beats</h2>
+          <p class="chapter-story">
+            I looked inside my heart to see why it beats. It only beats because you are in it. 🫀💙❤️
+          </p>
+        </div>
+
+        <div class="stage-frame">
+          <div class="canvas-stage heart-stage">
+            <canvas id="heart-canvas" class="fill-canvas" aria-label="Interactive 3D anatomical heart made of 5,736 crimson spider lilies and 188 glowing red and blue veins"></canvas>
+
+            <div class="heart-hud">
+              <div class="bpm-badge" id="bpm-badge">
+                <span class="bpm-heart">♥</span>
+                <span id="bpm-value">72</span>
+                <span class="bpm-unit">BPM</span>
+              </div>
+              <div class="bpm-caption" id="bpm-caption">Steady, quiet, always yours</div>
+            </div>
+
+            <div class="hud-corner-hint">Drag to rotate 360&deg;</div>
+          </div>
+
+          <div class="controls-bar controls-bar-center">
+            <button type="button" id="heart-hold-btn" class="ctrl-hold-btn">
+              <span class="hold-pulse-ring" aria-hidden="true"></span>
+              Press &amp; Hold to Feel It Beat Faster for You
+            </button>
+          </div>
+
+          <div class="code-drawer">
+            <div class="code-bar">
+              <span class="mac-dots"><i></i><i></i><i></i></span>
+              <span class="code-title">heartbeat.py</span>
+              <span class="code-meta">5,736 spider lilies &bull; 188 veins</span>
+            </div>
+            <pre class="code-snippet"><code><span class="kw">def</span> <span class="fn">heart</span>(p):
+    <span class="kw">return</span> <span class="fn">smooth_union</span>(left_room(p), right_room(p), veins_188(p), spider_lilies_5736(p), ishqi(p))
+
+<span class="kw">def</span> <span class="fn">beat</span>(t, thinking_of=<span class="str">"Ishqi"</span>): <span class="kw">return</span> <span class="fn">lub_dub</span>(t, bpm=<span class="num">118</span> <span class="kw">if</span> thinking_of <span class="kw">else</span> <span class="num">72</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHAPTER IV: ASCII BOUQUET ===================== -->
+    <section id="bouquet" class="chapter-section chapter-bouquet">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <div class="chapter-tag">Chapter IV &bull; Micro-ASCII Roses</div>
+          <h2 class="chapter-title">A Bouquet That Never Dies</h2>
+          <p class="chapter-story">
+            Real flowers die. These don&rsquo;t. Yours, forever. ♥
+          </p>
+        </div>
+
+        <div class="stage-frame">
+          <div class="canvas-stage bouquet-stage">
+            <canvas id="bouquet-canvas" class="fill-canvas" aria-label="3D ASCII rose bouquet tied with a ribbon bow and hanging gift tag reading for Ishqi"></canvas>
+
+            <div class="typewriter-overlay" aria-live="polite">
+              <span id="bouquet-typewriter"></span><span class="type-cursor">|</span>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="pill-group" role="group" aria-label="Bouquet color theme">
+              <button type="button" class="ctrl-pill active" data-bouquet-theme="pink">Blush Pink 🩷</button>
+              <button type="button" class="ctrl-pill" data-bouquet-theme="red">Velvet Red ❤️</button>
+              <button type="button" class="ctrl-pill" data-bouquet-theme="violet">Violet Dupatta 💜</button>
+              <button type="button" class="ctrl-pill" data-bouquet-theme="white">Moonlit White 🤍</button>
+            </div>
+          </div>
+
+          <div class="code-drawer">
+            <div class="code-bar">
+              <span class="mac-dots"><i></i><i></i><i></i></span>
+              <span class="code-title">eternal_bouquet.py</span>
+              <span class="code-meta">tag: &ldquo;for Ishqi ♥&rdquo;</span>
+            </div>
+            <pre class="code-snippet"><code>tag = <span class="str">"for Ishqi ♥"</span>
+palette = themes[<span class="str" id="bouquet-theme-code">"blush_pink"</span>]
+<span class="kw">while</span> <span class="num">True</span>: <span class="fn">bloom_forever</span>(roses, ribbon=<span class="str">"silver_cream"</span>, drifting_petals=<span class="num">True</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHAPTER V: 0s & 1s SMILE ===================== -->
+    <section id="digits" class="chapter-section chapter-digits">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <div class="chapter-tag">Chapter V &bull; Her Smile in Binary</div>
+          <h2 class="chapter-title">0s &amp; 1s That Smile Back</h2>
+          <p class="chapter-story">
+            0s and 1s don&rsquo;t usually smile back. This one does. 😊
+          </p>
+        </div>
+
+        <div class="stage-frame digits-frame">
+          <div class="browser-chrome">
+            <span class="mac-dots"><i></i><i></i><i></i></span>
+            <div class="browser-tab">Smile &bull; Digits</div>
+            <div class="browser-url">ishqi-smile/index.html</div>
+          </div>
+
+          <div class="canvas-stage digits-stage" id="digits-stage">
+            <canvas id="digits-canvas" class="fill-canvas" aria-label="Animated binary 0s and 1s portrait crafted from Ishqi's uploaded photograph"></canvas>
+
+            <div class="digits-overlay-badge" id="digits-zoom-badge">
+              Drag to explore &bull; Scroll or pinch to zoom
+            </div>
+          </div>
+
+          <div class="controls-bar digits-controls">
+            <button type="button" id="digits-replay-btn" class="ctrl-action-btn">✨ Replay Swirl</button>
+            <button type="button" id="digits-zoom-btn" class="ctrl-action-btn" aria-pressed="false">🔍 Zoom Into Her Smile &amp; Eyes</button>
+            <label class="blend-control" for="digits-blend-slider">
+              <span class="blend-label">🌸 Blend Real Photo</span>
+              <input type="range" id="digits-blend-slider" min="0" max="100" value="0" />
+              <span class="blend-value" id="digits-blend-val">0%</span>
+            </label>
+          </div>
+
+          <div class="code-drawer">
+            <div class="code-bar">
+              <span class="mac-dots"><i></i><i></i><i></i></span>
+              <span class="code-title">ishqi-smile/index.html</span>
+              <span class="code-meta">drawIrisDetails() &bull; particle swirl</span>
+            </div>
+            <pre class="code-snippet"><code><span class="kw">function</span> <span class="fn">drawIrisAndSmileDetail</span>(g, eye, smile) {
+  <span class="kw">const</span> iris = g.<span class="fn">createRadialGradient</span>(eye.x, eye.y, <span class="num">0</span>, eye.x, eye.y, eye.r);
+  <span class="kw">return</span> <span class="fn">assembleFromSwirl</span>(digits(<span class="str">"01"</span>), { <span class="prop">muse</span>: <span class="str">"Ishqi"</span>, <span class="prop">catchlight</span>: <span class="str">"bright"</span> });
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FINALE: HEARTFELT LETTER ===================== -->
+    <section id="letter" class="chapter-section chapter-letter">
+      <div class="letter-backdrop" aria-hidden="true"></div>
+      <div class="letter-inner">
+        <div class="letter-header">
+          <div class="chapter-tag">The Final Chapter &bull; From My Heart</div>
+          <h2 class="letter-title">One Last Thing, Ishqi&hellip;</h2>
+        </div>
+
+        <article class="letter-card" id="letter-card">
+          <button type="button" id="wax-seal-btn" class="wax-seal" title="Tap the wax seal for a golden petal shower">
+            <span class="wax-seal-inner">♥</span>
+            <span class="wax-seal-caption">For Ishqi</span>
+          </button>
+
+          <div class="letter-portrait-accent">
+            <div class="polaroid-mini">
+              <img src="assets/ishqi-original-crop.jpg" alt="Ishqi smiling in her violet floral outfit" loading="lazy" />
+              <span>my favorite smile</span>
+            </div>
+          </div>
+
+          <div class="letter-body">
+            <p class="letter-salutation">My dearest Ishqi,</p>
+
+            <p>
+              I know this might mean nothing to you right now, or look like just lines of code on a screen&mdash;and I know no website could ever take the place of actually standing beside you&mdash;but it took me so much time, quiet hours, and every piece of my heart to build this for you.
+            </p>
+
+            <p>
+              I know I haven&rsquo;t been able to show my efforts the way you truly deserve, especially with the distance standing between us. Distance steals the simplest ways of loving someone&mdash;I can&rsquo;t just show up at your door with your favorite flowers, hold your hand when things feel heavy, or look at your smile in person as the clock turns to a new year. And I hate that the miles between us, or my own mistakes and silences, ever made you feel like I wasn&rsquo;t trying hard enough for you.
+            </p>
+
+            <p>
+              I am so deeply sorry, Ishqi. Sorry for every moment you felt unseen, sorry for every time my efforts fell short of how much I actually feel inside, and sorry for every ache I couldn&rsquo;t fix from far away. You deserve patience, warmth, and a love that never leaves you guessing.
+            </p>
+
+            <p>
+              Even when I fail to show it properly, I love you&mdash;in sixty languages, in every flower that refuses to wilt, in every <code>0</code> and <code>1</code> tracing that smile I adore, and in every beat of my heart. Making this from scratch was my way of reaching across the distance tonight to put a smile on your face, to make you happy even for a moment, and to show you that you are always worth my time, my effort, and my whole heart.
+            </p>
+
+            <p>
+              Stepping into this New Year, my biggest wish is you&mdash;softer days ahead of us, healing for everything that hurt, closing the distance between us, and a thousand reasons for you to keep smiling just like you do in this picture.
+            </p>
+
+            <p class="letter-closing">
+              Happy New Year, my love. Always yours. <span class="closing-heart">♥</span>
+            </p>
+          </div>
+
+          <div class="letter-footer-action">
+            <button type="button" id="wish-sky-btn" class="btn-primary-glow btn-wish">
+              Send a New Year Wish into the Sky ✨
+            </button>
+            <p class="seal-hint">Tap the ♥ wax seal above for a golden petal shower</p>
+          </div>
+        </article>
+
+        <footer class="site-footer">
+          <div class="footer-script">Happy New Year, Ishqi</div>
+          <p class="footer-meta">Hand-crafted with love, code, and starlight &bull; 2026 &rarr; 2027</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
